@@ -28,26 +28,22 @@
         }
         body {
             margin: 0;
-            padding: 20px;
+            padding: 64px 20px 30px 20px;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: radial-gradient(circle at top, #1b3f2c 0%, var(--bg-color) 70%);
             color: var(--text-color);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
             align-items: center;
             position: relative;
             overflow-x: hidden;
-            transition: background-color 0.3s, color 0.3s;
         }
 
         .pattern-bg {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             pointer-events: none;
             z-index: -1;
             opacity: 0.14;
@@ -57,6 +53,87 @@
             justify-content: space-around;
             align-content: space-around;
             overflow: hidden;
+        }
+
+        /* Fenêtre d'annonce du nouveau lien */
+        #modal-nouveau-lien {
+            display: flex;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            padding: 15px;
+        }
+        .lien-contenu {
+            position: relative;
+            background: var(--card-bg);
+            padding: 32px 24px 26px 24px;
+            border-radius: 16px;
+            max-width: 420px;
+            width: 100%;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+            text-align: center;
+            color: var(--text-color);
+        }
+        .btn-fermer-lien-x {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--secondary-color);
+            background: var(--list-bg);
+            color: var(--title-color);
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .lien-bonhommes {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            letter-spacing: 6px;
+        }
+        .lien-contenu h2 {
+            margin: 6px 0 12px 0;
+            color: var(--title-color);
+            font-size: 1.35rem;
+            text-transform: uppercase;
+            line-height: 1.3;
+        }
+        .lien-boite-url {
+            margin: 0 0 18px 0;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: var(--list-bg);
+            border: 1px solid var(--border-color);
+            color: var(--subtitle-color);
+            font-size: 0.95rem;
+            font-weight: bold;
+            word-break: break-all;
+        }
+        .btn-copier-lien {
+            background-color: #15803d;
+            color: #ffffff;
+            border: 2px solid var(--secondary-color);
+            padding: 13px 24px;
+            border-radius: 28px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .statut-copie {
+            min-height: 20px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: var(--title-color);
         }
 
         /* Fond animé avec le nom d'utilisateur de l'invité */
@@ -94,7 +171,7 @@
             100% { transform: translateX(-50%); }
         }
 
-        body > *:not(.bande-defilante):not(.invite-bg-anime) {
+        body > *:not(.bande-defilante):not(.invite-bg-anime):not(#modal-nouveau-lien) {
             position: relative;
             z-index: 2;
         }
@@ -125,28 +202,59 @@
             100% { transform: translate(-100%, 0); }
         }
 
-        /* --- ÉCRAN ACCUEIL --- */
-        #section-accueil {
+        /* --- PAGES --- */
+        .page-ecran {
+            display: none;
             text-align: center;
             max-width: 600px;
             width: 100%;
-            padding: 40px;
+            padding: 36px 28px;
+            margin: auto;
             background: var(--card-bg);
             border-radius: 12px;
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
             border: 2px solid var(--border-color);
-            margin-top: 35px;
         }
+        #section-accueil {
+            display: block;
+        }
+        #section-niveaux, #section-danses {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 20px;
+        }
+        #section-danses {
+            max-width: 1000px;
+        }
+        #section-credits {
+            text-align: left;
+        }
+        #section-credits h2 {
+            text-align: center;
+        }
+        #section-liste-danses-admin {
+            max-width: 700px;
+            padding: 30px;
+        }
+
         h1 {
-            font-size: 2.6rem;
+            font-size: 2.5rem;
+            margin-top: 0;
             margin-bottom: 10px;
             color: var(--title-color);
             text-transform: uppercase;
             letter-spacing: 2px;
         }
+        .page-ecran h2 {
+            color: var(--title-color);
+            margin-top: 0;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
         .bulle-sous-titre {
             font-size: 1.1rem;
-            margin-bottom: 30px;
+            margin-bottom: 26px;
             color: var(--subtitle-color);
             background: var(--subtitle-bg);
             padding: 15px;
@@ -163,22 +271,18 @@
         .btn-commencer, .btn-credits-ouvrir, .btn-connexion-admin {
             background-color: var(--primary-color);
             color: #ffffff;
-            padding: 14px 35px;
+            padding: 14px 32px;
             font-size: 1.1rem;
             font-weight: bold;
             border: 2px solid var(--secondary-color);
             border-radius: 30px;
             cursor: pointer;
             width: 100%;
-            max-width: 260px;
+            max-width: 280px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.25);
         }
         .btn-connexion-admin {
             background-color: #15803d;
-        }
-        .btn-commencer:active, .btn-credits-ouvrir:active, .btn-connexion-admin:active {
-            filter: brightness(0.9);
-            transform: scale(0.98);
         }
 
         .bandeau-invite-actif {
@@ -193,91 +297,43 @@
             font-size: 0.95rem;
         }
 
-        /* --- MODAL CRÉDITS --- */
-        #modal-credits {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.65);
-            justify-content: center;
-            align-items: center;
-            z-index: 10;
-            padding: 15px;
-        }
-        .credits-contenu {
-            background: var(--card-bg);
-            padding: 30px;
-            border-radius: 12px;
-            max-width: 500px;
-            width: 100%;
-            border: 2px solid var(--border-color);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
-            color: var(--text-color);
-            text-align: left;
-        }
-        .credits-contenu h3 {
-            color: var(--title-color);
-            margin-top: 0;
-            text-align: center;
-            text-transform: uppercase;
-        }
-        .credits-contenu p {
-            margin: 10px 0;
+        .credits-texte p {
+            margin: 12px 0;
             line-height: 1.5;
         }
-        .credits-contenu a {
+        .credits-texte a {
             color: var(--title-color);
             word-break: break-all;
         }
-        .btn-fermer-credits {
-            display: block;
-            margin: 20px auto 0 auto;
-            background-color: var(--primary-color);
-            color: white;
-            border: 1px solid var(--secondary-color);
-            padding: 10px 20px;
+        .ligne-postuler-credits {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin: 14px 0;
+        }
+        .btn-postuler-credits {
+            background-color: #15803d;
+            color: #ffffff;
+            border: 2px solid var(--secondary-color);
+            padding: 8px 18px;
             border-radius: 20px;
-            cursor: pointer;
+            font-size: 0.95rem;
             font-weight: bold;
+            cursor: pointer;
         }
 
-        /* --- MODAL CONNEXION ADMIN & INVITÉ --- */
-        #modal-admin-choix, #modal-admin-form, #modal-invite-form {
+        .zone-connexion-box {
             display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.7);
-            justify-content: center;
-            align-items: center;
-            z-index: 20;
-            padding: 15px;
-        }
-        .admin-contenu {
-            background: var(--card-bg);
-            padding: 30px;
-            border-radius: 12px;
-            max-width: 400px;
-            width: 100%;
-            border: 2px solid var(--border-color);
-            text-align: center;
-            color: var(--text-color);
-        }
-        .admin-contenu h3 {
-            color: var(--title-color);
-            margin-top: 0;
-            text-transform: uppercase;
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px solid var(--item-border);
         }
         .admin-btn-groupe {
             display: flex;
             flex-direction: column;
             gap: 12px;
-            margin-top: 20px;
+            margin-top: 16px;
         }
         .btn-admin-role {
             background-color: var(--primary-color);
@@ -312,47 +368,22 @@
             color: #ffffff;
         }
 
-        /* --- ÉCRAN MENU ADMIN (RECUEIL) --- */
-        #section-recueil-admin {
-            display: none;
-            text-align: center;
-            max-width: 600px;
-            width: 100%;
-            padding: 40px;
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-            border: 2px solid var(--border-color);
-            margin-top: 35px;
-        }
-        #section-recueil-admin h2 {
-            color: var(--title-color);
-            text-transform: uppercase;
-            margin-bottom: 25px;
-        }
-        .admin-recueil-options {
+        /* --- BOUTONS & LISTES --- */
+        .menu-niveaux, .admin-recueil-options, .menu-options-danse {
             display: flex;
             flex-direction: column;
             gap: 15px;
         }
-
-        /* --- ÉCRAN LISTE DANSES ADMIN --- */
-        #section-liste-danses-admin {
-            display: none;
-            text-align: center;
-            max-width: 700px;
-            width: 100%;
-            padding: 30px;
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        .btn-niveau {
+            background-color: var(--card-bg);
+            color: var(--text-color);
             border: 2px solid var(--border-color);
-            margin-top: 35px;
-        }
-        #section-liste-danses-admin h2 {
-            color: var(--title-color);
-            text-transform: uppercase;
-            margin-bottom: 20px;
+            padding: 15px 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.25);
         }
         .liste-recueil-admin {
             text-align: left;
@@ -373,59 +404,6 @@
         }
         .element-recueil-admin span:last-child {
             color: var(--title-color);
-        }
-
-        /* --- ÉCRAN CHOIX DES NIVEAUX --- */
-        #section-niveaux {
-            display: none;
-            text-align: center;
-            max-width: 600px;
-            width: 100%;
-            padding: 40px;
-            margin-top: 35px;
-        }
-        #section-niveaux h2 {
-            color: var(--title-color);
-            margin-bottom: 30px;
-            font-size: 1.8rem;
-            text-transform: uppercase;
-        }
-        .menu-niveaux {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-        .btn-niveau {
-            background-color: var(--card-bg);
-            color: var(--text-color);
-            border: 2px solid var(--border-color);
-            padding: 15px 25px;
-            font-size: 1.2rem;
-            font-weight: bold;
-            border-radius: 8px;
-            cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.25);
-        }
-        .btn-niveau:active {
-            background-color: var(--primary-color);
-            color: white;
-        }
-
-        /* --- ÉCRAN LISTE DES DANSES --- */
-        #section-danses {
-            display: none;
-            width: 100%;
-            max-width: 1000px;
-            text-align: center;
-            margin-top: 35px;
-        }
-        #section-danses h2 {
-            color: var(--title-color);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 30px;
-            font-size: 1.4rem;
-            padding: 0 10px;
         }
         .grid-danses {
             display: grid;
@@ -449,7 +427,6 @@
             margin-bottom: -2px;
             display: inline-block;
             align-self: center;
-            box-shadow: 0 -2px 5px rgba(0,0,0,0.2);
             text-align: center;
         }
         .btn-danse {
@@ -462,48 +439,7 @@
             text-align: center;
             border-radius: 8px;
             cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.25);
             width: 100%;
-        }
-        .btn-danse:active {
-            background-color: var(--primary-color);
-            color: white;
-        }
-        .btn-retour-niveaux {
-            display: inline-block;
-            margin-top: 30px;
-            background-color: transparent;
-            color: var(--title-color);
-            border: 2px solid var(--title-color);
-            padding: 10px 20px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        /* --- ÉCRAN DÉTAIL D'UNE DANSE --- */
-        #section-detail-danse {
-            display: none;
-            text-align: center;
-            max-width: 600px;
-            width: 100%;
-            padding: 40px;
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-            border: 2px solid var(--border-color);
-            margin-top: 35px;
-        }
-        #titre-danse-selectionnee {
-            color: var(--title-color);
-            margin-bottom: 30px;
-            font-size: 1.8rem;
-            text-transform: uppercase;
-        }
-        .menu-options-danse {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
         }
         .btn-option-danse {
             background-color: var(--list-bg);
@@ -514,13 +450,8 @@
             font-weight: bold;
             border-radius: 8px;
             cursor: pointer;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.25);
             text-decoration: none;
             display: block;
-        }
-        .btn-option-danse:active {
-            background-color: var(--primary-color);
-            color: white;
         }
         .lecteur-video-interne {
             display: none;
@@ -535,7 +466,6 @@
             max-height: 450px;
             border-radius: 8px;
             background: #000;
-            border: none;
         }
         .note-fichier-video {
             display: none;
@@ -553,135 +483,148 @@
             font-weight: bold;
             cursor: pointer;
         }
-        .btn-retour-danses {
+        .btn-retour-niveaux, .btn-retour-danses {
             display: inline-block;
             margin-top: 25px;
             background-color: transparent;
             color: var(--title-color);
             border: 2px solid var(--title-color);
-            padding: 8px 20px;
+            padding: 10px 20px;
             border-radius: 5px;
             cursor: pointer;
             font-weight: bold;
+        }
+        .centre-bouton {
+            text-align: center;
         }
     </style>
 </head>
 <body>
 
-    <!-- Bande défilante de Noël en haut -->
-    <div class="bande-defilante">
-        <span id="texte-bande">🎄 JOYEUX NOËL COUNTRY — EN COLLABORATION AVEC SARAH 🎅</span>
+    <div id="modal-nouveau-lien" role="dialog" aria-modal="true" aria-labelledby="titre-nouveau-lien">
+        <div class="lien-contenu">
+            <button type="button" class="btn-fermer-lien-x" id="btn-fermer-lien-x" aria-label="Fermer">✕</button>
+            <div class="lien-bonhommes" aria-hidden="true">🤠🎅🧍‍♂️🧍‍♀️🤠</div>
+            <h2 id="titre-nouveau-lien">Nouveau lien pour accéder au recueil est publié</h2>
+            <div class="lien-boite-url">https://recueilcontryjay.vercel.app</div>
+            <button type="button" class="btn-copier-lien" id="btn-copier-lien">Copier le lien</button>
+            <div class="statut-copie" id="statut-copie"></div>
+        </div>
     </div>
 
-    <!-- Fond animé avec le nom d'utilisateur de l'invité connecté -->
+    <div class="bande-defilante">
+        <span>🎄 JOYEUX NOËL COUNTRY — RECUEIL OFFICIEL 🎅</span>
+    </div>
+
     <div class="invite-bg-anime" id="invite-bg-anime" aria-hidden="true">
         <div class="invite-bg-piste" id="invite-bg-piste"></div>
     </div>
 
-    <div class="pattern-bg" id="pattern-bg">
+    <div class="pattern-bg" aria-hidden="true">
         🎄 🎅 ❄️ 🤠 🎁 🎄 🎅 ❄️ 🤠 🎁
         ❄️ 🤠 🎁 🎄 🎅 ❄️ 🤠 🎁 🎄 🎅
         🎁 🎄 🎅 ❄️ 🤠 🎁 🎄 🎅 ❄️ 🤠
     </div>
 
-    <!-- 1. Écran d'accueil -->
-    <div id="section-accueil">
-        <h1 id="titre-accueil">🎄 Bienvenue 🎄</h1>
+    <!-- PAGE 1 : ACCUEIL -->
+    <div id="section-accueil" class="page-ecran">
+        <h1>🎄 Bienvenue 🎄</h1>
         <div id="bandeau-invite-actif" class="bandeau-invite-actif"></div>
         <div class="bulle-sous-titre">
             Bienvenue dans le recueil de danse country — Édition de Noël ❄️🤠
         </div>
         <div class="btn-groupe-accueil">
-            <button class="btn-commencer" id="btn-commencer">Commencer</button>
-            <button class="btn-credits-ouvrir" id="btn-credits">Crédits</button>
-            <button class="btn-connexion-admin" id="btn-ouvrir-admin">Connexion Admin</button>
+            <button type="button" class="btn-commencer" id="btn-commencer">Commencer</button>
+            <button type="button" class="btn-credits-ouvrir" id="btn-credits">Crédits</button>
+            <button type="button" class="btn-connexion-admin" id="btn-ouvrir-admin">Connexion Admin</button>
         </div>
     </div>
 
-    <!-- Fenêtre modale des Crédits -->
-    <div id="modal-credits">
-        <div class="credits-contenu">
-            <h3>Crédits</h3>
+    <!-- PAGE CRÉDITS -->
+    <div id="section-credits" class="page-ecran">
+        <h2>Crédits</h2>
+        <div class="credits-texte">
             <p><strong>Créateur officiel :</strong> Jaycob Servant</p>
-            <p><strong>Co-Créateur officiel :</strong> Sarah</p>
+            <div class="ligne-postuler-credits">
+                <span><strong>Co-Créateur :</strong> AUCUN — POSTULEZ ICI :</span>
+                <button type="button" class="btn-postuler-credits" id="btn-postuler-credits">POSTULER</button>
+            </div>
             <p><strong>Danse en ligne :</strong> Mg Danse Country-pop Mathieu Gagné</p>
-            <p><a href="https://youtube.com/@mgdansecountrypop?si=jDQfKF09Tvdv3VmW" target="_blank">Chaîne YouTube</a></p>
-            <button class="btn-fermer-credits" id="btn-fermer-credits">Fermer</button>
+            <p><a href="https://youtube.com/@mgdansecountrypop?si=jDQfKF09Tvdv3VmW" target="_blank" rel="noopener">Chaîne YouTube</a></p>
+        </div>
+        <div class="centre-bouton">
+            <button type="button" class="btn-retour-niveaux" id="btn-retour-accueil-credits">&larr; Retour à l'accueil</button>
         </div>
     </div>
 
-    <!-- Modal 1 : Choix du rôle Admin / Invité -->
-    <div id="modal-admin-choix">
-        <div class="admin-contenu">
-            <h3>Quel rôle te correspond t'il?</h3>
+    <!-- PAGE CONNEXION ADMIN -->
+    <div id="section-admin-login" class="page-ecran">
+        <div id="vue-choix-role">
+            <h2>Quel rôle te correspond t'il?</h2>
             <div class="admin-btn-groupe">
-                <button class="btn-admin-role" onclick="choisirRole('Créateur')">Créateur</button>
-                <button class="btn-admin-role" onclick="choisirRole('Co-Créatrice')">Co-Créatrice</button>
-                <button class="btn-admin-invite" id="btn-ouvrir-invite">
-                    Si tu as été invité par un co-créateur ou co-créatrice, appuie ici.
+                <button type="button" class="btn-admin-role" id="btn-role-createur">Créateur</button>
+                <button type="button" class="btn-admin-invite" id="btn-ouvrir-invite">
+                    Si tu as été invité par le créateur, appuie ici.
                 </button>
             </div>
-            <button class="btn-fermer-credits" onclick="fermerAdminChoix()" style="margin-top: 15px;">Annuler</button>
         </div>
-    </div>
 
-    <!-- Modal 2 : Formulaire NIP et Code Admin -->
-    <div id="modal-admin-form">
-        <div class="admin-contenu">
-            <h3 id="titre-role-admin">Connexion</h3>
+        <div id="vue-form-createur" class="zone-connexion-box">
+            <h3>Connexion : Créateur</h3>
             <p style="font-size: 0.9rem; color: var(--subtitle-color);">Entre ton code utilisateur et ton NIP (4 à 5 chiffres)</p>
             <input type="text" id="input-code" class="admin-input" placeholder="Code utilisateur">
             <input type="password" id="input-nip" class="admin-input" placeholder="NIP (5 chiffres)" maxlength="5">
             <div class="admin-btn-groupe">
-                <button class="btn-admin-role" onclick="verifierAdmin()">Se connecter</button>
-                <button class="btn-fermer-credits" onclick="retourAdminChoix()">Retour</button>
+                <button type="button" class="btn-admin-role" id="btn-valider-admin">Se connecter</button>
+                <button type="button" class="btn-retour-niveaux" id="btn-retour-role-createur">Retour au choix du rôle</button>
             </div>
         </div>
-    </div>
 
-    <!-- Modal Invité -->
-    <div id="modal-invite-form">
-        <div class="admin-contenu">
+        <div id="vue-form-invite" class="zone-connexion-box">
             <h3>Invité</h3>
             <p style="font-size: 0.9rem; color: var(--subtitle-color);">Entre ton nom d'utilisateur et ton mot de passe</p>
             <input type="text" id="input-invite-user" class="admin-input" placeholder="Nom d'utilisateur">
             <input type="password" id="input-invite-pass" class="admin-input" placeholder="Mot de passe">
             <div class="admin-btn-groupe">
-                <button class="btn-admin-role" id="btn-valider-invite">Se connecter</button>
-                <button class="btn-fermer-credits" id="btn-fermer-invite">Retour</button>
+                <button type="button" class="btn-admin-role" id="btn-valider-invite">Se connecter</button>
+                <button type="button" class="btn-retour-niveaux" id="btn-retour-role-invite">Retour au choix du rôle</button>
             </div>
         </div>
+
+        <div class="centre-bouton">
+            <button type="button" class="btn-retour-niveaux" id="btn-retour-accueil-admin">&larr; Retour à l'accueil</button>
+        </div>
     </div>
 
-    <!-- 2. Écran de choix du niveau -->
-    <div id="section-niveaux">
+    <!-- PAGE NIVEAUX -->
+    <div id="section-niveaux" class="page-ecran">
         <h2>Choisis ton niveau ❄️</h2>
         <div class="menu-niveaux">
-            <button class="btn-niveau" data-niveau="Novice">Novice</button>
-            <button class="btn-niveau" data-niveau="Débutant">Débutant</button>
-            <button class="btn-niveau" data-niveau="Intermédiaire">Intermédiaire</button>
-            <button class="btn-niveau" data-niveau="Autre">Autre</button>
+            <button type="button" class="btn-niveau" data-niveau="Novice">Novice</button>
+            <button type="button" class="btn-niveau" data-niveau="Débutant">Débutant</button>
+            <button type="button" class="btn-niveau" data-niveau="Intermédiaire">Intermédiaire</button>
+            <button type="button" class="btn-niveau" data-niveau="Autre">Autre</button>
         </div>
         <div>
-            <button class="btn-retour-niveaux" id="btn-retour-accueil">&larr; Retour à l'accueil</button>
+            <button type="button" class="btn-retour-niveaux" id="btn-retour-accueil">&larr; Retour à l'accueil</button>
         </div>
     </div>
 
-    <!-- 3. Écran avec la liste des danses -->
-    <div id="section-danses">
+    <!-- PAGE LISTE DES DANSES -->
+    <div id="section-danses" class="page-ecran">
         <h2>VOILÀ LES DANSES COUNTRY DISPONIBLES POUR L'INSTANT 🎄</h2>
         <div class="grid-danses" id="grille-liste-danses"></div>
         <div>
-            <button class="btn-retour-niveaux" id="btn-retour-niveaux">&larr; Changer de niveau</button>
+            <button type="button" class="btn-retour-niveaux" id="btn-retour-niveaux">&larr; Changer de niveau</button>
         </div>
     </div>
 
-    <!-- 4. Écran de détail d'une danse -->
-    <div id="section-detail-danse">
+    <!-- PAGE DÉTAIL D'UNE DANSE -->
+    <div id="section-detail-danse" class="page-ecran">
         <h2 id="titre-danse-selectionnee">Nom de la danse</h2>
         <div class="menu-options-danse">
-            <a id="lien-danse-ligne" href="#" target="_blank" class="btn-option-danse">DANSE EN LIGNE</a>
-            <a id="lien-musique" href="#" target="_blank" class="btn-option-danse">MUSIQUE</a>
+            <a id="lien-danse-ligne" href="#" class="btn-option-danse">DANSE EN LIGNE</a>
+            <a id="lien-musique" href="#" class="btn-option-danse">MUSIQUE</a>
         </div>
         <div id="lecteur-video-interne" class="lecteur-video-interne">
             <video id="video-danse-interne" controls playsinline preload="metadata"></video>
@@ -691,514 +634,325 @@
             <button type="button" class="btn-fermer-lecteur" id="btn-fermer-lecteur">Masquer la vidéo</button>
         </div>
         <div>
-            <button class="btn-retour-danses" id="btn-retour-danses">&larr; Retour aux danses</button>
+            <button type="button" class="btn-retour-danses" id="btn-retour-danses">&larr; Retour aux danses</button>
         </div>
     </div>
 
-    <!-- 5. Menu Principal Recueil (Admin) avec uniquement "Danse présente" -->
-    <div id="section-recueil-admin">
+    <!-- PAGE MENU ADMIN -->
+    <div id="section-recueil-admin" class="page-ecran">
         <h2>Menu Admin - Recueil</h2>
         <div class="admin-recueil-options">
-            <button class="btn-admin-role" id="btn-menu-danse-presente">Danse présente</button>
+            <button type="button" class="btn-admin-role" id="btn-menu-danse-presente">Danse présente</button>
         </div>
         <div>
-            <button class="btn-retour-niveaux" id="btn-retour-admin-menu" style="margin-top: 25px;">&larr; Retour à l'accueil</button>
+            <button type="button" class="btn-retour-niveaux" id="btn-retour-admin-menu">&larr; Retour à l'accueil</button>
         </div>
     </div>
 
-    <!-- 6. Sous-section : Danse présente (Liste globale avec niveaux) -->
-    <div id="section-liste-danses-admin">
+    <!-- PAGE DANSE PRÉSENTE ADMIN -->
+    <div id="section-liste-danses-admin" class="page-ecran">
         <h2>Danse présente</h2>
         <div class="liste-recueil-admin" id="liste-globale-admin"></div>
         <div>
-            <button class="btn-retour-niveaux" id="btn-retour-menu-recueil">&larr; Retour au menu Recueil</button>
+            <button type="button" class="btn-retour-niveaux" id="btn-retour-menu-recueil">&larr; Retour au menu Recueil</button>
         </div>
     </div>
 
     <script>
-        const dansesData = {
-            "Novice": [
-                {
-                    nom: "The Wolf",
-                    danseLigne: "https://youtu.be/XP1Ge5k6sBI?si=dYsSwVgCiqgt48e5",
-                    musique: "https://youtu.be/-w7_tQd0pL8?si=2ls8qpaqFHnff_5E"
-                },
-                {
-                    nom: "One more",
-                    danseLigne: "https://youtu.be/WnlNitg_EaY?si=FsqpBBg-SCKfHpBQ",
-                    musique: "https://youtu.be/TAKg5ySinGI?si=-XzTfqDma_C-OLse"
-                },
-                {
-                    nom: "Hit The 4",
-                    danseLigne: "https://youtu.be/Z5NeurNFT-s?si=cIrHVu4umKYOE7sQ",
-                    musique: "https://youtu.be/tXVaLWR2M8k?si=F8boJ_qCaR4pi1sM"
-                },
-                {
-                    nom: "Lonely Drum",
-                    danseLigne: "https://youtu.be/YouuffzbJsM?si=8pgmtE0UsPYZk_6S",
-                    musique: "https://youtu.be/DwDriYeZa2g?si=SZLV57PplwpyAuAT"
-                },
-                {
-                    nom: "Green Green Glass",
-                    danseLigne: "https://youtu.be/q4Iv3ef_VEI?si=7aj0sxjFVHYFOhKc",
-                    musique: "https://youtu.be/VQeW62X8rEA?si=W56XCsLCzC0uobgh"
-                }
-            ],
-            "Débutant": [
-                {
-                    nom: "Hoedown",
-                    danseLigne: "https://youtu.be/zCxkvuL7L04?si=NJJv55frp01MO9WF",
-                    musique: "https://youtu.be/5MCqzkus1xU?si=bgcIwSd6SKUAp_tK"
-                },
-                {
-                    nom: "Austin",
-                    danseLigne: "https://youtu.be/dDahjdG-MJw?si=54iCycjg0nzk79Nc",
-                    musique: "https://youtu.be/FyjnbSsZ2tc?si=5P_CAMNO2OcQVNjY"
-                },
-                {
-                    nom: "Glass of Wine",
-                    danseLigne: "https://youtu.be/EBTaqY2yrU8?si=7CFG7WyAzGdd0dKi",
-                    musique: "https://youtu.be/eEEYERfWDqg?si=qgl4dcNO10Zoprg-"
-                },
-                {
-                    nom: "High Horse",
-                    danseLigne: "https://youtu.be/j0h5ocHpORI?si=xVbL2SGSddU9Jc4L",
-                    musique: "https://youtu.be/2LLJGMTHbDs?si=LamCDK4lA24H3tNg"
-                },
-                {
-                    nom: "Damn",
-                    danseLigne: "https://youtu.be/Zyw7ANkDyGc?si=_egw6wda3sR31K-i",
-                    musique: "https://youtu.be/22cPDBuhYYg?si=4LPPsf5b7SzTFeAA"
-                },
-                {
-                    nom: "Ziggy",
-                    danseLigne: "https://youtu.be/S5LPfCiq7-4?si=m6_0EZua7HDKzZy7",
-                    musique: "https://youtu.be/FIRyO0dMniE?si=9l7Xu6YH7XILdTQo"
-                },
-                {
-                    nom: "Alligator Smile",
-                    danseLigne: "https://youtu.be/soYbRh8xkKs?si=QS_kxCtof3m20nSH",
-                    musique: "https://youtu.be/NiLNed5DrzI?si=xsssMsZwdfaGesRl"
-                },
-                {
-                    nom: "Burn It to the Ground",
-                    danseLigne: "https://youtu.be/CZWPs9BnJIw?si=Yy-e99mAxXPTKZ86",
-                    musique: "https://youtu.be/gUxH1zN0yOc?si=2lf1f0Y2fjtyLnR6"
-                },
-                {
-                    nom: "Footloose",
-                    danseLigne: "https://youtu.be/miZJe008SuI?si=Hce79ePsnWhJJE6p",
-                    musique: "https://youtu.be/FDMHZFJnk2s?si=Uc7N21pzbWoP98CW"
-                },
-                {
-                    nom: "Soldier",
-                    danseLigne: "https://youtu.be/KX7FropHUcg?si=60U9PgBNd2u99LVZ",
-                    musique: "https://youtu.be/Ok2AQKRMPmM?si=VP-ch1Cpsr0zBACV",
-                    specials: ["👑 Choix de la Co-Créatrice", "Choix 2 de l'équipe"]
-                },
-                {
-                    nom: "Back to the Start",
-                    danseLigne: "https://youtu.be/XvDqAgyW-Jg?si=olfj6mAt31cEU5EG",
-                    musique: "https://youtu.be/SF8OalDtKnQ?si=-2dllMqAi-eEJY01"
-                },
-                {
-                    nom: "Cowboy Boogie",
-                    danseLigne: "https://youtu.be/_WX112-pgWE?si=ypZNx2BcSJ0a1WYo",
-                    musique: "https://youtu.be/bFrYS28IV-E?si=L8YGzfSaQFlvU3ZA"
-                },
-                {
-                    nom: "Good Time",
-                    danseLigne: "https://youtu.be/KePwvAXTomg?si=_1p7mIIyv0DBSBIb",
-                    musique: "https://youtu.be/OYKmqErgHq8?si=jOHZ8EWUH3gqupWi"
-                },
-                {
-                    nom: "Turn This Town",
-                    danseLigne: "https://youtu.be/2YkI1_2bscA?si=BEPtlYEyYdVOPJpn",
-                    musique: "https://youtu.be/dZ83sL7zyv8?si=R-jEf64lnpw50Aa4"
-                },
-                {
-                    nom: "Nothing but you",
-                    danseLigne: "https://youtu.be/rqHURTevEpw?si=lVYAn6YvqikLv6Ri",
-                    musique: "https://youtu.be/KX-Py4m806M?si=UeplT4Hpu83gFsvt"
-                },
-                {
-                    nom: "Jingle Bell Rock",
-                    danseLigne: "#",
-                    musique: "https://youtu.be/6Cot10ipI54?si=LSAaY2ll9-VIgitY",
-                    isNonDisponible: true
-                }
-            ],
-            "Intermédiaire": [
-                {
-                    nom: "Banjo",
-                    danseLigne: "https://youtu.be/s8wiPMWChYk?si=DnYwqKM2ssGJuY2P",
-                    musique: "https://youtu.be/g8q1k1G5OiM?si=Op-ogZcOOrNNCaJ2",
-                    specials: ["👑 Choix Du Créateur"]
-                },
-                {
-                    nom: "Oh love",
-                    danseLigne: "https://youtu.be/thcjtQXca_o?si=zkJXHIf5nYfybmc9",
-                    musique: "https://youtu.be/Qai6lm1BuR8?si=Xkt-HJidu1S7axI5"
-                },
-                {
-                    nom: "Bloodline",
-                    danseLigne: "https://youtu.be/W3LNvgZhpLM?si=3HXJ3Kbh-nAJt8xS",
-                    musique: "https://youtu.be/UBtfcphWKBY?si=sOlcmQWWFPVT-HuM"
-                },
-                {
-                    nom: "I See Country",
-                    danseLigne: "https://youtu.be/ZvmNqiuDsfE?si=dIDYdggLi5GyP0y4",
-                    musique: "https://youtu.be/c6Ol1CrD8Rs?si=kAoxaGuk3IFtTBsK"
-                },
-                {
-                    nom: "Where I Belong",
-                    danseLigne: "https://youtu.be/pX_AM-fLfS0?si=02O_-8nUSm-2v-fd",
-                    musique: "https://youtu.be/pJcR0A0Ezik?si=bZpUb8RwnZT-IiuW",
-                    specials: ["Choix 1 de l'équipe"]
-                },
-                {
-                    nom: "Burn It to the Ground",
-                    danseLigne: "https://youtu.be/CZWPs9BnJIw?si=Yy-e99mAxXPTKZ86",
-                    musique: "https://youtu.be/gUxH1zN0yOc?si=2lf1f0Y2fjtyLnR6"
-                },
-                {
-                    nom: "Footloose",
-                    danseLigne: "https://youtu.be/miZJe008SuI?si=Hce79ePsnWhJJE6p",
-                    musique: "https://youtu.be/FDMHZFJnk2s?si=Uc7N21pzbWoP98CW"
-                },
-                {
-                    nom: "Turn Me Loose",
-                    danseLigne: "https://youtu.be/4j_Fto7qlgo?si=I-3NX0_R0CUvhfqM",
-                    musique: "https://youtu.be/gkeG4uPG-Lo?si=Y_EQRpdbIj9j6ClE"
-                },
-                {
-                    nom: "Crank It up",
-                    danseLigne: "https://youtu.be/DMuk8x70kU4?si=ZI_5OPfCu1-vkMLb",
-                    musique: "https://youtu.be/2N319dgV7mY?si=UD4ckLMm4k63xOKb"
-                }
-            ],
-            "Autre": [
-                {
-                    nom: "This Is It",
-                    danseLigne: "https://youtu.be/VVIY15sx6m4?si=ic2n0EuvSfEct3e8",
-                    musique: "https://youtu.be/LENuIoz_zfM?si=ZiqoDBNeKCWYRYIS"
-                },
-                {
-                    nom: "Kingdom of Fear",
-                    danseLigne: "https://youtu.be/TbD6LEvJla8?si=4vuHjPbM9fiCcd-9",
-                    musique: "https://youtu.be/63k0kNuCPak?si=ACG19r8boOrogO5q"
-                },
-                {
-                    nom: "Off The Chain",
-                    danseLigne: "https://youtu.be/K7YV-K1kYr8?si=oxvtjn3jEwAeTJe3",
-                    musique: "https://youtu.be/-WDcpwZqYlU?si=OIlnzCE9VV3AnnG_"
-                },
-                {
-                    nom: "Mercy",
-                    videoInterne: "1000020761.mp4",
-                    danseLigne: "https://youtu.be/H9ImvxudQtg?si=k1pUVsdmFA8GwQ8o",
-                    musique: "https://youtu.be/H9ImvxudQtg?si=pI0VmdmFA8GwQ8o"
-                }
-            ]
-        };
-
-        let roleSelectionne = "";
-        let estConnecteAdmin = false;
-        let inviteConnecte = null;
-
-        const admins = {
-            "Créateur": { code: "31456", nip: "2510" },
-            "Co-Créatrice": { code: "6161", nip: "6151" }
-        };
-
-        const inviteCompte = {
-            utilisateur: "Jayke P",
-            motDePasse: "JApoulininvitejaycob"
-        };
-
-        const lecteurVideo = document.getElementById('video-danse-interne');
-        const noteFichierVideo = document.getElementById('note-fichier-video');
-        lecteurVideo.addEventListener('error', function() {
-            noteFichierVideo.style.display = 'block';
-        });
-
-        function activerFondInvite(nomUtilisateur) {
-            const bgInvite = document.getElementById('invite-bg-anime');
-            const piste = document.getElementById('invite-bg-piste');
-            const motif = `${nomUtilisateur} • ${nomUtilisateur} • ${nomUtilisateur} • ${nomUtilisateur} • `;
-            const ligneTexte = motif.repeat(8);
-            piste.innerHTML = '';
-
-            for (let i = 0; i < 9; i++) {
-                const divLigne = document.createElement('div');
-                divLigne.className = 'invite-bg-ligne';
-                divLigne.textContent = ligneTexte;
-                piste.appendChild(divLigne);
-            }
-
-            bgInvite.style.display = 'block';
-
-            const bandeau = document.getElementById('bandeau-invite-actif');
-            bandeau.textContent = `🎟️ Mode Invité actif : ${nomUtilisateur}`;
-            bandeau.style.display = 'block';
-        }
-
-        document.getElementById('btn-ouvrir-invite').addEventListener('click', function() {
-            document.getElementById('modal-admin-choix').style.display = 'none';
-            document.getElementById('input-invite-user').value = '';
-            document.getElementById('input-invite-pass').value = '';
-            document.getElementById('modal-invite-form').style.display = 'flex';
-            document.getElementById('input-invite-user').focus();
-        });
-
-        document.getElementById('btn-fermer-invite').addEventListener('click', function() {
-            document.getElementById('modal-invite-form').style.display = 'none';
-            document.getElementById('modal-admin-choix').style.display = 'flex';
-        });
-
-        document.getElementById('btn-valider-invite').addEventListener('click', function() {
-            const user = document.getElementById('input-invite-user').value.trim();
-            const pass = document.getElementById('input-invite-pass').value.trim();
-
-            if (user === inviteCompte.utilisateur && pass === inviteCompte.motDePasse) {
-                inviteConnecte = user;
-                document.getElementById('modal-invite-form').style.display = 'none';
-                activerFondInvite(user);
-                document.getElementById('section-accueil').style.display = 'none';
-                document.getElementById('section-niveaux').style.display = 'block';
-                document.body.style.justifyContent = 'center';
-            } else {
-                alert("Nom d'utilisateur ou mot de passe invité incorrect !");
-            }
-        });
-
-        document.getElementById('btn-commencer').addEventListener('click', function() {
-            document.getElementById('section-accueil').style.display = 'none';
-            document.getElementById('section-niveaux').style.display = 'block';
-            document.body.style.justifyContent = 'center';
-        });
-
-        document.getElementById('btn-credits').addEventListener('click', function() {
-            document.getElementById('modal-credits').style.display = 'flex';
-        });
-
-        document.getElementById('btn-fermer-credits').addEventListener('click', function() {
-            document.getElementById('modal-credits').style.display = 'none';
-        });
-
-        document.getElementById('btn-ouvrir-admin').addEventListener('click', function() {
-            if (estConnecteAdmin) {
-                ouvrirMenuRecueilAdmin();
-            } else {
-                document.getElementById('modal-admin-choix').style.display = 'flex';
-            }
-        });
-
-        function fermerAdminChoix() {
-            document.getElementById('modal-admin-choix').style.display = 'none';
-        }
-
-        function choisirRole(role) {
-            roleSelectionne = role;
-            document.getElementById('titre-role-admin').innerText = "Connexion : " + role;
-            document.getElementById('modal-admin-choix').style.display = 'none';
-            document.getElementById('modal-admin-form').style.display = 'flex';
-            document.getElementById('input-code').value = '';
-            document.getElementById('input-nip').value = '';
-        }
-
-        function retourAdminChoix() {
-            document.getElementById('modal-admin-form').style.display = 'none';
-            document.getElementById('modal-admin-choix').style.display = 'flex';
-        }
-
-        function verifierAdmin() {
-            const saisieCode = document.getElementById('input-code').value.trim();
-            const saisieNip = document.getElementById('input-nip').value.trim();
-            const adminAttendu = admins[roleSelectionne];
-
-            if (saisieCode === adminAttendu.code && saisieNip === adminAttendu.nip) {
-                alert("Connexion réussie en tant que " + roleSelectionne + " !");
-                estConnecteAdmin = true;
-                document.getElementById('modal-admin-form').style.display = 'none';
-                document.getElementById('btn-ouvrir-admin').innerText = "RECUEIL (Admin)";
-                ouvrirMenuRecueilAdmin();
-            } else {
-                alert("Code utilisateur ou NIP incorrect !");
-            }
-        }
-
-        function ouvrirMenuRecueilAdmin() {
-            document.getElementById('section-accueil').style.display = 'none';
-            document.getElementById('section-recueil-admin').style.display = 'block';
-            document.body.style.justifyContent = 'center';
-        }
-
-        // Clic sur "Danse présente"
-        document.getElementById('btn-menu-danse-presente').addEventListener('click', function() {
-            document.getElementById('section-recueil-admin').style.display = 'none';
-            document.getElementById('section-liste-danses-admin').style.display = 'block';
-            document.body.style.justifyContent = 'flex-start';
-
-            const listeDiv = document.getElementById('liste-globale-admin');
-            listeDiv.innerHTML = '';
-
-            for (const [niveau, danses] of Object.entries(dansesData)) {
-                danses.forEach(danse => {
-                    const item = document.createElement('div');
-                    item.className = 'element-recueil-admin';
-                    item.innerHTML = `<span>🎵 ${danse.nom}</span><span>[${niveau}]</span>`;
-                    listeDiv.appendChild(item);
-                });
-            }
-        });
-
-        function arreterEtCacherVideoInterne() {
-            const conteneurVideo = document.getElementById('lecteur-video-interne');
-            lecteurVideo.pause();
-            noteFichierVideo.style.display = 'none';
-            conteneurVideo.style.display = 'none';
-        }
-
-        document.getElementById('btn-fermer-lecteur').addEventListener('click', arreterEtCacherVideoInterne);
-
-        // Boutons de retour
-        document.getElementById('btn-retour-admin-menu').addEventListener('click', function() {
-            document.getElementById('section-recueil-admin').style.display = 'none';
-            document.getElementById('section-accueil').style.display = 'block';
-            document.body.style.justifyContent = 'center';
-        });
-
-        document.getElementById('btn-retour-menu-recueil').addEventListener('click', function() {
-            document.getElementById('section-liste-danses-admin').style.display = 'none';
-            document.getElementById('section-recueil-admin').style.display = 'block';
-            document.body.style.justifyContent = 'center';
-        });
-
-        document.getElementById('btn-retour-accueil').addEventListener('click', function() {
-            document.getElementById('section-niveaux').style.display = 'none';
-            document.getElementById('section-accueil').style.display = 'block';
-            document.body.style.justifyContent = 'center';
-        });
-
-        document.getElementById('btn-retour-niveaux').addEventListener('click', function() {
-            document.getElementById('section-danses').style.display = 'none';
-            document.getElementById('section-niveaux').style.display = 'block';
-            document.body.style.justifyContent = 'center';
-        });
-
-        document.getElementById('btn-retour-danses').addEventListener('click', function() {
-            arreterEtCacherVideoInterne();
-            document.getElementById('section-detail-danse').style.display = 'none';
-            document.getElementById('section-danses').style.display = 'block';
-            document.body.style.justifyContent = 'flex-start';
-        });
-
-        const boutonsNiveaux = document.querySelectorAll('.btn-niveau');
-        boutonsNiveaux.forEach(btn => {
-            btn.addEventListener('click', function() {
-                const niveau = this.getAttribute('data-niveau');
-                filtrerNiveau(niveau);
-            });
-        });
-
-        function filtrerNiveau(niveau) {
-            document.getElementById('section-niveaux').style.display = 'none';
-            document.getElementById('section-danses').style.display = 'block';
-            document.body.style.justifyContent = 'flex-start';
-
-            const grille = document.getElementById('grille-liste-danses');
-            grille.innerHTML = '';
-
-            const liste = dansesData[niveau];
-            if (!liste || liste.length === 0) {
-                grille.innerHTML = '<p style="grid-column: 1 / -1; font-weight: bold;">Aucune danse disponible pour l\'instant.</p>';
-                return;
-            }
-
-            liste.forEach(danse => {
-                const conteneur = document.createElement('div');
-                conteneur.className = 'conteneur-element-danse';
-
-                if (danse.specials) {
-                    danse.specials.forEach(texteSpecial => {
-                        const badge = document.createElement('div');
-                        badge.className = 'badge-createur';
-                        badge.innerText = texteSpecial;
-                        conteneur.appendChild(badge);
-                    });
-                }
-
-                const btn = document.createElement('button');
-                btn.className = 'btn-danse';
-                btn.innerText = danse.nom;
-                btn.addEventListener('click', function() {
-                    selectionnerDanse(danse);
-                });
-                
-                conteneur.appendChild(btn);
-                grille.appendChild(conteneur);
-            });
-        }
-
-        function selectionnerDanse(danseObj) {
-            arreterEtCacherVideoInterne();
-            document.getElementById('titre-danse-selectionnee').innerText = danseObj.nom;
-            
-            const lienDanseLigne = document.getElementById('lien-danse-ligne');
-            const lienMusique = document.getElementById('lien-musique');
-
-            lienDanseLigne.onclick = null;
-
-            if (danseObj.isNonDisponible) {
-                lienDanseLigne.innerText = "NON DISPONIBLE POUR LE MOMENT !";
-                lienDanseLigne.href = "#";
-                lienDanseLigne.removeAttribute("target");
-                lienDanseLigne.style.pointerEvents = "none";
-                lienDanseLigne.style.backgroundColor = "#374151";
-                lienDanseLigne.style.color = "#9ca3af";
-            } else if (danseObj.videoInterne) {
-                lienDanseLigne.innerText = "DANSE EN LIGNE";
-                lienDanseLigne.href = "#lecteur-video-interne";
-                lienDanseLigne.removeAttribute("target");
-                lienDanseLigne.style.pointerEvents = "auto";
-                lienDanseLigne.style.backgroundColor = "";
-                lienDanseLigne.style.color = "";
-                lienDanseLigne.onclick = function(e) {
-                    e.preventDefault();
-                    const conteneurVideo = document.getElementById('lecteur-video-interne');
-                    noteFichierVideo.style.display = 'none';
-                    if (lecteurVideo.getAttribute('src') !== danseObj.videoInterne) {
-                        lecteurVideo.setAttribute('src', danseObj.videoInterne);
-                    }
-                    conteneurVideo.style.display = 'block';
-                    lecteurVideo.play().catch(function() {});
-                };
-            } else {
-                lienDanseLigne.innerText = "DANSE EN LIGNE";
-                lienDanseLigne.href = danseObj.danseLigne;
-                lienDanseLigne.setAttribute("target", "_blank");
-                lienDanseLigne.style.pointerEvents = "auto";
-                lienDanseLigne.style.backgroundColor = "";
-                lienDanseLigne.style.color = "";
-            }
-
-            lienMusique.href = danseObj.musique;
-
-            document.getElementById('section-danses').style.display = 'none';
-            document.getElementById('section-detail-danse').style.display = 'block';
-            document.body.style.justifyContent = 'center';
-        }
-    </script>
-
-    <!-- Système anti-cache automatique (v39) -->
-    <script>
         (function() {
-            const versionActuelle = "v39";
-            const urlParams = new URLSearchParams(window.location.search);
-            if (urlParams.get("v") !== versionActuelle) {
-                window.location.replace(window.location.pathname + "?v=" + versionActuelle);
+            const NOUVEAU_LIEN_RECUEIL = "https://recueilcontryjay.vercel.app";
+
+            try {
+                const hote = (window.location.hostname || "").toLowerCase();
+                const chemin = (window.location.pathname || "").toLowerCase();
+                if (hote === "jaycobservant20-dev.github.io" && chemin.includes("/dansecontryjay")) {
+                    window.location.replace(NOUVEAU_LIEN_RECUEIL);
+                    return;
+                }
+            } catch (e) {}
+
+            const dansesData = {
+                "Novice": [
+                    { nom: "The Wolf", danseLigne: "https://youtu.be/XP1Ge5k6sBI?si=dYsSwVgCiqgt48e5", musique: "https://youtu.be/-w7_tQd0pL8?si=2ls8qpaqFHnff_5E" },
+                    { nom: "One more", danseLigne: "https://youtu.be/WnlNitg_EaY?si=FsqpBBg-SCKfHpBQ", musique: "https://youtu.be/TAKg5ySinGI?si=-XzTfqDma_C-OLse" },
+                    { nom: "Hit The 4", danseLigne: "https://youtu.be/Z5NeurNFT-s?si=cIrHVu4umKYOE7sQ", musique: "https://youtu.be/tXVaLWR2M8k?si=F8boJ_qCaR4pi1sM" },
+                    { nom: "Lonely Drum", danseLigne: "https://youtu.be/YouuffzbJsM?si=8pgmtE0UsPYZk_6S", musique: "https://youtu.be/DwDriYeZa2g?si=SZLV57PplwpyAuAT" },
+                    { nom: "Green Green Glass", danseLigne: "https://youtu.be/q4Iv3ef_VEI?si=7aj0sxjFVHYFOhKc", musique: "https://youtu.be/VQeW62X8rEA?si=W56XCsLCzC0uobgh" }
+                ],
+                "Débutant": [
+                    { nom: "Hoedown", danseLigne: "https://youtu.be/zCxkvuL7L04?si=NJJv55frp01MO9WF", musique: "https://youtu.be/5MCqzkus1xU?si=bgcIwSd6SKUAp_tK" },
+                    { nom: "Austin", danseLigne: "https://youtu.be/dDahjdG-MJw?si=54iCycjg0nzk79Nc", musique: "https://youtu.be/FyjnbSsZ2tc?si=5P_CAMNO2OcQVNjY" },
+                    { nom: "Glass of Wine", danseLigne: "https://youtu.be/EBTaqY2yrU8?si=7CFG7WyAzGdd0dKi", musique: "https://youtu.be/eEEYERfWDqg?si=qgl4dcNO10Zoprg-" },
+                    { nom: "High Horse", danseLigne: "https://youtu.be/j0h5ocHpORI?si=xVbL2SGSddU9Jc4L", musique: "https://youtu.be/2LLJGMTHbDs?si=LamCDK4lA24H3tNg" },
+                    { nom: "Damn", danseLigne: "https://youtu.be/Zyw7ANkDyGc?si=_egw6wda3sR31K-i", musique: "https://youtu.be/22cPDBuhYYg?si=4LPPsf5b7SzTFeAA" },
+                    { nom: "Ziggy", danseLigne: "https://youtu.be/S5LPfCiq7-4?si=m6_0EZua7HDKzZy7", musique: "https://youtu.be/FIRyO0dMniE?si=9l7Xu6YH7XILdTQo" },
+                    { nom: "Alligator Smile", danseLigne: "https://youtu.be/soYbRh8xkKs?si=QS_kxCtof3m20nSH", musique: "https://youtu.be/NiLNed5DrzI?si=xsssMsZwdfaGesRl" },
+                    { nom: "Burn It to the Ground", danseLigne: "https://youtu.be/CZWPs9BnJIw?si=Yy-e99mAxXPTKZ86", musique: "https://youtu.be/gUxH1zN0yOc?si=2lf1f0Y2fjtyLnR6" },
+                    { nom: "Footloose", danseLigne: "https://youtu.be/miZJe008SuI?si=Hce79ePsnWhJJE6p", musique: "https://youtu.be/FDMHZFJnk2s?si=Uc7N21pzbWoP98CW" },
+                    { nom: "Soldier", danseLigne: "https://youtu.be/KX7FropHUcg?si=60U9PgBNd2u99LVZ", musique: "https://youtu.be/Ok2AQKRMPmM?si=VP-ch1Cpsr0zBACV", specials: ["Choix 2 de l'équipe"] },
+                    { nom: "Back to the Start", danseLigne: "https://youtu.be/XvDqAgyW-Jg?si=olfj6mAt31cEU5EG", musique: "https://youtu.be/SF8OalDtKnQ?si=-2dllMqAi-eEJY01" },
+                    { nom: "Cowboy Boogie", danseLigne: "https://youtu.be/_WX112-pgWE?si=ypZNx2BcSJ0a1WYo", musique: "https://youtu.be/bFrYS28IV-E?si=L8YGzfSaQFlvU3ZA" },
+                    { nom: "Good Time", danseLigne: "https://youtu.be/KePwvAXTomg?si=_1p7mIIyv0DBSBIb", musique: "https://youtu.be/OYKmqErgHq8?si=jOHZ8EWUH3gqupWi" },
+                    { nom: "Turn This Town", danseLigne: "https://youtu.be/2YkI1_2bscA?si=BEPtlYEyYdVOPJpn", musique: "https://youtu.be/dZ83sL7zyv8?si=R-jEf64lnpw50Aa4" },
+                    { nom: "Nothing but you", danseLigne: "https://youtu.be/rqHURTevEpw?si=lVYAn6YvqikLv6Ri", musique: "https://youtu.be/KX-Py4m806M?si=UeplT4Hpu83gFsvt" },
+                    { nom: "Jingle Bell Rock", danseLigne: "#", musique: "https://youtu.be/6Cot10ipI54?si=LSAaY2ll9-VIgitY", isNonDisponible: true }
+                ],
+                "Intermédiaire": [
+                    { nom: "Banjo", danseLigne: "https://youtu.be/s8wiPMWChYk?si=DnYwqKM2ssGJuY2P", musique: "https://youtu.be/g8q1k1G5OiM?si=Op-ogZcOOrNNCaJ2", specials: ["👑 Choix Du Créateur"] },
+                    { nom: "Oh love", danseLigne: "https://youtu.be/thcjtQXca_o?si=zkJXHIf5nYfybmc9", musique: "https://youtu.be/Qai6lm1BuR8?si=Xkt-HJidu1S7axI5" },
+                    { nom: "Bloodline", danseLigne: "https://youtu.be/W3LNvgZhpLM?si=3HXJ3Kbh-nAJt8xS", musique: "https://youtu.be/UBtfcphWKBY?si=sOlcmQWWFPVT-HuM" },
+                    { nom: "I See Country", danseLigne: "https://youtu.be/ZvmNqiuDsfE?si=dIDYdggLi5GyP0y4", musique: "https://youtu.be/c6Ol1CrD8Rs?si=kAoxaGuk3IFtTBsK" },
+                    { nom: "Where I Belong", danseLigne: "https://youtu.be/pX_AM-fLfS0?si=02O_-8nUSm-2v-fd", musique: "https://youtu.be/pJcR0A0Ezik?si=bZpUb8RwnZT-IiuW", specials: ["Choix 1 de l'équipe"] },
+                    { nom: "Burn It to the Ground", danseLigne: "https://youtu.be/CZWPs9BnJIw?si=Yy-e99mAxXPTKZ86", musique: "https://youtu.be/gUxH1zN0yOc?si=2lf1f0Y2fjtyLnR6" },
+                    { nom: "Footloose", danseLigne: "https://youtu.be/miZJe008SuI?si=Hce79ePsnWhJJE6p", musique: "https://youtu.be/FDMHZFJnk2s?si=Uc7N21pzbWoP98CW" },
+                    { nom: "Turn Me Loose", danseLigne: "https://youtu.be/4j_Fto7qlgo?si=I-3NX0_R0CUvhfqM", musique: "https://youtu.be/gkeG4uPG-Lo?si=Y_EQRpdbIj9j6ClE" },
+                    { nom: "Crank It up", danseLigne: "https://youtu.be/DMuk8x70kU4?si=ZI_5OPfCu1-vkMLb", musique: "https://youtu.be/2N319dgV7mY?si=UD4ckLMm4k63xOKb" }
+                ],
+                "Autre": [
+                    { nom: "This Is It", danseLigne: "https://youtu.be/VVIY15sx6m4?si=ic2n0EuvSfEct3e8", musique: "https://youtu.be/LENuIoz_zfM?si=ZiqoDBNeKCWYRYIS" },
+                    { nom: "Kingdom of Fear", danseLigne: "https://youtu.be/TbD6LEvJla8?si=4vuHjPbM9fiCcd-9", musique: "https://youtu.be/63k0kNuCPak?si=ACG19r8boOrogO5q" },
+                    { nom: "Off The Chain", danseLigne: "https://youtu.be/K7YV-K1kYr8?si=oxvtjn3jEwAeTJe3", musique: "https://youtu.be/-WDcpwZqYlU?si=OIlnzCE9VV3AnnG_" },
+                    { nom: "Mercy", videoInterne: "1000020761.mp4", danseLigne: "https://youtu.be/H9ImvxudQtg?si=k1pUVsdmFA8GwQ8o", musique: "https://youtu.be/H9ImvxudQtg?si=pI0VmdmFA8GwQ8o" }
+                ]
+            };
+
+            let estConnecteAdmin = false;
+            const adminCreateur = { code: "31456", nip: "2510" };
+            const inviteCompte = { utilisateur: "Jayke P", motDePasse: "JApoulininvitejaycob" };
+
+            function ouvrirPage(idPage) {
+                document.querySelectorAll('.page-ecran').forEach(section => {
+                    section.style.display = (section.id === idPage) ? 'block' : 'none';
+                });
+                window.scrollTo(0, 0);
             }
+
+            function afficherSousVueAdmin(idVue) {
+                ['vue-choix-role', 'vue-form-createur', 'vue-form-invite'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.style.display = (id === idVue) ? 'block' : 'none';
+                });
+            }
+
+            const lecteurVideo = document.getElementById('video-danse-interne');
+            const noteFichierVideo = document.getElementById('note-fichier-video');
+            if (lecteurVideo && noteFichierVideo) {
+                lecteurVideo.addEventListener('error', function() {
+                    noteFichierVideo.style.display = 'block';
+                });
+            }
+
+            function arreterEtCacherVideoInterne() {
+                if (lecteurVideo) lecteurVideo.pause();
+                if (noteFichierVideo) noteFichierVideo.style.display = 'none';
+                const cont = document.getElementById('lecteur-video-interne');
+                if (cont) cont.style.display = 'none';
+            }
+
+            function activerFondInvite(nomUtilisateur) {
+                const bgInvite = document.getElementById('invite-bg-anime');
+                const piste = document.getElementById('invite-bg-piste');
+                if (bgInvite && piste) {
+                    const ligneTexte = `${nomUtilisateur} • `.repeat(32);
+                    piste.innerHTML = '';
+                    for (let i = 0; i < 9; i++) {
+                        const divLigne = document.createElement('div');
+                        divLigne.className = 'invite-bg-ligne';
+                        divLigne.textContent = ligneTexte;
+                        piste.appendChild(divLigne);
+                    }
+                    bgInvite.style.display = 'block';
+                }
+                const bandeau = document.getElementById('bandeau-invite-actif');
+                if (bandeau) {
+                    bandeau.textContent = `🎟️ Mode Invité actif : ${nomUtilisateur}`;
+                    bandeau.style.display = 'block';
+                }
+            }
+
+            function ouvrirCourrielPostulation() {
+                const destinataire = "jaycobservant20@outlook.com";
+                const sujet = encodeURIComponent("Postulation");
+                const corps = encodeURIComponent(
+                    "MESSAGE ; MESSAGE DE POSTULATION \nNOM; \nPRÉNOM \nMESSAGE;"
+                );
+                window.location.href = `mailto:${destinataire}?subject=${sujet}&body=${corps}`;
+            }
+
+            function filtrerNiveau(niveau) {
+                const grille = document.getElementById('grille-liste-danses');
+                if (!grille) return;
+                grille.innerHTML = '';
+                const liste = dansesData[niveau] || [];
+                if (liste.length === 0) {
+                    grille.innerHTML = '<p style="grid-column: 1 / -1; font-weight: bold;">Aucune danse disponible pour l\'instant.</p>';
+                    ouvrirPage('section-danses');
+                    return;
+                }
+                liste.forEach(danse => {
+                    const conteneur = document.createElement('div');
+                    conteneur.className = 'conteneur-element-danse';
+                    if (danse.specials) {
+                        danse.specials.forEach(texteSpecial => {
+                            const badge = document.createElement('div');
+                            badge.className = 'badge-createur';
+                            badge.innerText = texteSpecial;
+                            conteneur.appendChild(badge);
+                        });
+                    }
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'btn-danse';
+                    btn.innerText = danse.nom;
+                    btn.addEventListener('click', () => selectionnerDanse(danse));
+                    conteneur.appendChild(btn);
+                    grille.appendChild(conteneur);
+                });
+                ouvrirPage('section-danses');
+            }
+
+            function selectionnerDanse(danseObj) {
+                arreterEtCacherVideoInterne();
+                const titre = document.getElementById('titre-danse-selectionnee');
+                if (titre) titre.innerText = danseObj.nom;
+
+                const lienDanseLigne = document.getElementById('lien-danse-ligne');
+                const lienMusique = document.getElementById('lien-musique');
+                if (lienDanseLigne) {
+                    lienDanseLigne.onclick = null;
+                    if (danseObj.isNonDisponible) {
+                        lienDanseLigne.innerText = "NON DISPONIBLE POUR LE MOMENT !";
+                        lienDanseLigne.href = "#";
+                        lienDanseLigne.style.pointerEvents = "none";
+                        lienDanseLigne.style.backgroundColor = "#374151";
+                        lienDanseLigne.style.color = "#9ca3af";
+                    } else if (danseObj.videoInterne) {
+                        lienDanseLigne.innerText = "DANSE EN LIGNE";
+                        lienDanseLigne.href = "#lecteur-video-interne";
+                        lienDanseLigne.style.pointerEvents = "auto";
+                        lienDanseLigne.style.backgroundColor = "";
+                        lienDanseLigne.style.color = "";
+                        lienDanseLigne.onclick = function(e) {
+                            e.preventDefault();
+                            const conteneurVideo = document.getElementById('lecteur-video-interne');
+                            if (noteFichierVideo) noteFichierVideo.style.display = 'none';
+                            if (lecteurVideo && lecteurVideo.getAttribute('src') !== danseObj.videoInterne) {
+                                lecteurVideo.setAttribute('src', danseObj.videoInterne);
+                            }
+                            if (conteneurVideo) conteneurVideo.style.display = 'block';
+                            if (lecteurVideo) lecteurVideo.play().catch(() => {});
+                        };
+                    } else {
+                        lienDanseLigne.innerText = "DANSE EN LIGNE";
+                        lienDanseLigne.href = danseObj.danseLigne;
+                        lienDanseLigne.style.pointerEvents = "auto";
+                        lienDanseLigne.style.backgroundColor = "";
+                        lienDanseLigne.style.color = "";
+                    }
+                }
+                if (lienMusique) lienMusique.href = danseObj.musique;
+                ouvrirPage('section-detail-danse');
+            }
+
+            document.addEventListener('click', function(e) {
+                const target = e.target.closest('button, a');
+                if (!target) return;
+                const id = target.id;
+
+                if (id === 'btn-fermer-lien-x') {
+                    const m = document.getElementById('modal-nouveau-lien');
+                    if (m) m.style.display = 'none';
+                } else if (id === 'btn-copier-lien') {
+                    const statut = document.getElementById('statut-copie');
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(NOUVEAU_LIEN_RECUEIL).then(() => {
+                            if (statut) statut.textContent = "✅ Lien copié : " + NOUVEAU_LIEN_RECUEIL;
+                        }).catch(() => {
+                            if (statut) statut.textContent = "Copie ce lien : " + NOUVEAU_LIEN_RECUEIL;
+                        });
+                    } else if (statut) {
+                        statut.textContent = "Copie ce lien : " + NOUVEAU_LIEN_RECUEIL;
+                    }
+                } else if (id === 'btn-commencer') {
+                    ouvrirPage('section-niveaux');
+                } else if (id === 'btn-credits') {
+                    ouvrirPage('section-credits');
+                } else if (id === 'btn-retour-accueil-credits') {
+                    ouvrirPage('section-accueil');
+                } else if (id === 'btn-postuler-credits') {
+                    ouvrirCourrielPostulation();
+                } else if (id === 'btn-ouvrir-admin') {
+                    if (estConnecteAdmin) {
+                        ouvrirPage('section-recueil-admin');
+                    } else {
+                        afficherSousVueAdmin('vue-choix-role');
+                        ouvrirPage('section-admin-login');
+                    }
+                } else if (id === 'btn-retour-accueil-admin') {
+                    ouvrirPage('section-accueil');
+                } else if (id === 'btn-role-createur') {
+                    const ic = document.getElementById('input-code');
+                    const inip = document.getElementById('input-nip');
+                    if (ic) ic.value = '';
+                    if (inip) inip.value = '';
+                    afficherSousVueAdmin('vue-form-createur');
+                } else if (id === 'btn-ouvrir-invite') {
+                    const iu = document.getElementById('input-invite-user');
+                    const ip = document.getElementById('input-invite-pass');
+                    if (iu) iu.value = '';
+                    if (ip) ip.value = '';
+                    afficherSousVueAdmin('vue-form-invite');
+                } else if (id === 'btn-retour-role-createur' || id === 'btn-retour-role-invite') {
+                    afficherSousVueAdmin('vue-choix-role');
+                } else if (id === 'btn-valider-admin') {
+                    const code = (document.getElementById('input-code')?.value || '').trim();
+                    const nip = (document.getElementById('input-nip')?.value || '').trim();
+                    if (code === adminCreateur.code && nip === adminCreateur.nip) {
+                        estConnecteAdmin = true;
+                        const btnAdmin = document.getElementById('btn-ouvrir-admin');
+                        if (btnAdmin) btnAdmin.innerText = "RECUEIL (Admin)";
+                        ouvrirPage('section-recueil-admin');
+                    } else {
+                        alert("Code utilisateur ou NIP incorrect !");
+                    }
+                } else if (id === 'btn-valider-invite') {
+                    const user = (document.getElementById('input-invite-user')?.value || '').trim();
+                    const pass = (document.getElementById('input-invite-pass')?.value || '').trim();
+                    if (user === inviteCompte.utilisateur && pass === inviteCompte.motDePasse) {
+                        activerFondInvite(user);
+                        ouvrirPage('section-niveaux');
+                    } else {
+                        alert("Nom d'utilisateur ou mot de passe invité incorrect !");
+                    }
+                } else if (id === 'btn-menu-danse-presente') {
+                    const listeDiv = document.getElementById('liste-globale-admin');
+                    if (listeDiv) {
+                        listeDiv.innerHTML = '';
+                        for (const [niveau, danses] of Object.entries(dansesData)) {
+                            danses.forEach(danse => {
+                                const item = document.createElement('div');
+                                item.className = 'element-recueil-admin';
+                                item.innerHTML = `<span>🎵 ${danse.nom}</span><span>[${niveau}]</span>`;
+                                listeDiv.appendChild(item);
+                            });
+                        }
+                    }
+                    ouvrirPage('section-liste-danses-admin');
+                } else if (id === 'btn-retour-admin-menu' || id === 'btn-retour-accueil') {
+                    ouvrirPage('section-accueil');
+                } else if (id === 'btn-retour-menu-recueil') {
+                    ouvrirPage('section-recueil-admin');
+                } else if (id === 'btn-retour-niveaux') {
+                    ouvrirPage('section-niveaux');
+                } else if (id === 'btn-fermer-lecteur') {
+                    arreterEtCacherVideoInterne();
+                } else if (id === 'btn-retour-danses') {
+                    arreterEtCacherVideoInterne();
+                    ouvrirPage('section-danses');
+                } else if (target.classList.contains('btn-niveau') && target.hasAttribute('data-niveau')) {
+                    filtrerNiveau(target.getAttribute('data-niveau'));
+                }
+            });
         })();
     </script>
 </body>
